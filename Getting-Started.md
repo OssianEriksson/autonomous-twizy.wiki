@@ -1,0 +1,102 @@
+# Installation
+
+## Operating system
+
+Developed and tested on Ubuntu 20.04 (Focal Fossa), which can be dual booted alongside other operating systems. Further instructions assume you are running on Ubuntu:
+
+After you install the OS and before going further you should upgrade firmware:
+```sh
+sudo apt update
+sudo apt upgrade
+```
+then reboot. Skipping this step might prevent self-built drivers from loading.
+
+## ROS
+
+Get the Desktop-Full Install of [ROS Noetic](http://wiki.ros.org/noetic/Installation/Ubuntu), and also follow provided instructions on Environment setup and Dependencies for building packages.
+
+### Create the Workspace
+
+```sh
+mkdir -p ~/autonomous-twizy/src
+```
+
+## Set up git and Github
+
+1. Install git
+   ```sh
+   sudo apt install git
+   ```
+
+2. Create a [Github](https://github.com/) account
+
+3. [Add a new SSH key to your GitHub account](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account)
+
+4. Clone the repo
+   ```sh
+   git clone git@github.com:OssianEriksson/autonomous-twizy.git ~/autonomous-twizy/src
+   ```
+
+## webots
+
+Install webots using instructions [here](https://www.cyberbotics.com/doc/guide/installing-webots), and then run
+```sh
+echo export WEBOTS_HOME=/home/username/webots >> ~/.bashrc
+source ~/.bashrc
+```
+
+## canlib
+
+Download Kvaser's Linux Drivers using instructions under "Installing the Driver" [here](https://www.kvaser.com/canlib-webhelp/section_install_linux.html#Installing-the-driver). Note that only the driver (linuxcan) is required, you can skip the SDK (kvlibsdk).
+
+<!--
+## libsbp
+
+Clone the libsbp repo using
+```sh
+cd
+git clone https://github.com/swift-nav/libsbp
+cd libsbp/c
+```
+and follow further installation instructions from [here](https://github.com/swift-nav/libsbp/tree/master/c).
+-->
+
+## Python Packages
+
+Some python packages are not available in the rosdep index. To install them manually, start by installing the python package manager pip with
+```sh
+sudo apt install python3-pip
+```
+
+Then install required python packages:
+```sh
+pip3 install canlib sbp
+```
+
+## Rosdep
+
+```sh
+cd ~/autonomous-twizy
+sudo rosdep init
+rosdep update
+rosdep install -i --from-path src --rosdistro $ROS_DISTRO -y
+```
+
+# Buildning
+
+Build all packages using the commands
+```sh
+cd ~/autonomous-twizy
+catkin_make
+source devel/setup.bash
+```
+
+# Running Tests
+
+First make sure to [build all packages](#buildning).
+
+## Run All Tests
+
+```sh
+catkin_make run_tests
+```
