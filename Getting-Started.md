@@ -39,7 +39,7 @@ mkdir -p ~/autonomous-twizy/src
 
 ## webots
 
-Install webots using instructions [here](https://www.cyberbotics.com/doc/guide/installing-webots), and make sure the `WEBOTS_HOME` environment variable is set correctly. If you installed webots with apt run
+Install webots using instructions [here](https://www.cyberbotics.com/doc/guide/installing-webots), and make sure the `WEBOTS_HOME` environment variable is set correctly: If you e.g. installed webots with apt run
 ```sh
 echo export WEBOTS_HOME=/usr/local/webots >> ~/.bashrc
 source ~/.bashrc
