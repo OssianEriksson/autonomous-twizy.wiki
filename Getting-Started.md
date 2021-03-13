@@ -41,7 +41,7 @@ mkdir -p ~/autonomous-twizy/src
 
 Install webots using instructions [here](https://www.cyberbotics.com/doc/guide/installing-webots), and then run
 ```sh
-echo export WEBOTS_HOME=/home/username/webots >> ~/.bashrc
+echo export WEBOTS_HOME=/home/$USER/webots >> ~/.bashrc
 source ~/.bashrc
 ```
 
