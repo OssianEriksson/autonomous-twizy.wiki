@@ -35,7 +35,7 @@ All development should be done in a branch separate from master. Currently there
 ## Workflow
 
 Basic git things.
-If you are using [code](#Visual-Studio-Code) do a lot (maybe all) of the following directly from the editor without interfacing at all with the terminal.
+If you are using [code](#Visual-Studio-Code) you can do a lot (maybe all) of the following directly from the editor without interfacing with the terminal.
 
 1. After cloning the repo (see [[Getting Started]]), create a new branch for development with
    ```sh
