@@ -1,4 +1,4 @@
-This page assumes you have gone through the steps in [[Getting Started]].
+This page assumes you have gone through the steps in [[Getting Started]]. It also assumes you have write permissions to this Github repository. If you do not have access and feel you should, please contact someone who has worked on the project previously and they can give you access.
 
 # Visual Studio Code
 
