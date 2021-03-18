@@ -1,4 +1,4 @@
-This page assumes you have gone through the steps in [[Getting Started]]. It also assumes you have write permissions to this Github repository. If you do not have access and feel you should, please contact someone who has worked on the project previously and they can give you access.
+This page assumes you have gone through the steps in [[Getting Started]]. If you don't have write permissions on this repo you should [fork](#https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) it and continue working in your fork. You can later ask to integrate the changes made in your fork into this main repo through Github's [pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests) system. If you think you should have write access to the original repo please contact someone who worked on the project previously with full access.
 
 # Visual Studio Code
 
