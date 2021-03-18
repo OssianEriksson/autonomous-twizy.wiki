@@ -1,3 +1,5 @@
+This guide is intended to work in chronological order. Skip ahead only if you know what you are doing (which sounds scary, but what is described shouldn't be too hard to grasp).
+
 # Installation
 
 ## Operating system
@@ -99,4 +101,15 @@ First make sure to [build all packages](#buildning).
 
 ```sh
 catkin_make run_tests
+```
+
+# Run Example Simulation
+
+Make sure to first [build all packages](#buildning).
+
+## Keyboard Controllable Webots Simulation 
+
+The following command will start an example simulation where you can drive the car with your keyboard:
+```sh
+roslaunch twizy_bringup webots_example.launch
 ```
