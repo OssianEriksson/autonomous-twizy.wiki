@@ -2,7 +2,7 @@ This guide is intended to work in chronological order. Skip ahead only if you kn
 
 # Installation
 
-## Operating system
+## Operating System
 
 Developed and tested on Ubuntu 20.04 (Focal Fossa), which can be dual booted alongside other operating systems. Further instructions assume you are running on Ubuntu:
 
@@ -23,7 +23,7 @@ Get the Desktop-Full Install of [ROS Noetic](http://wiki.ros.org/noetic/Installa
 mkdir -p ~/autonomous-twizy/src
 ```
 
-## Set up git and Github
+## Set Up Git and Github
 
 1. Install git
    ```sh
@@ -39,7 +39,7 @@ mkdir -p ~/autonomous-twizy/src
    git clone git@github.com:OssianEriksson/autonomous-twizy.git ~/autonomous-twizy/src
    ```
 
-## webots
+## Webots
 
 Install webots using instructions [here](https://www.cyberbotics.com/doc/guide/installing-webots), and make sure the `WEBOTS_HOME` environment variable is set correctly: If you e.g. installed webots with apt run
 ```sh
