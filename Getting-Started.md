@@ -93,6 +93,11 @@ catkin_make
 source devel/setup.bash
 ```
 
+To remove the need to source `devel/setup.bash` in every new terminal, run
+```sh
+echo source ~/autonomous-twizy/devel/setup.bash >> ~/.bashrc
+```
+
 # Running Tests
 
 First make sure to [build all packages](#buildning).
