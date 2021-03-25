@@ -118,7 +118,7 @@ where `--nocapture` allows the tests to print directly to the console.
 
 To instead run a specific rostest launch (test) file, use
 ```sh
-rostest <package_name> <test_name> [--text]
+rostest <package_name> <test_file.test> [--text]
 ```
 where `--text` prints the test log (including stdout) directly to the console instead of saving the result to a file for later viewing.
 
