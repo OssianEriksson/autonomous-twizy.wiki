@@ -108,6 +108,13 @@ First make sure to [build all packages](#buildning).
 catkin_make run_tests
 ```
 
+## Run Specific unittest File (Python)
+
+```sh
+nosetests3 <path/to/file.py> [--nocapture]
+```
+where `--nocapture` allows the tests to print directly to the console.
+
 # Run Example Simulation
 
 Make sure to first [build all packages](#buildning).
