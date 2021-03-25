@@ -55,7 +55,7 @@ If you are using [code](#Visual-Studio-Code) you can do a lot (maybe all) of the
    ```
    and then optionally call `git push` periodically to update the remote branch with your latest changes. To view the code on Github, you need to [select the corresponding branch](https://docs.github.com/en/github/administering-a-repository/viewing-branches-in-your-repository).
 
-4. When you are done with your implementation **and have run tests on it and old code** to make sure everything still works, open a [pull request](https://github.com/OssianEriksson/autonomous-twizy/pulls) from your branch to master. You can immediately merge the pull request for now and then delete your original [branch](https://github.com/OssianEriksson/autonomous-twizy/branches) from Github. The branch will still be available on your local computer.
+4. When you are done with your implementation **and have run tests on it and old code** to make sure everything still works (`catkin_make run_tests`), open a [pull request](https://github.com/OssianEriksson/autonomous-twizy/pulls) from your branch to master. You can immediately merge the pull request for now and then delete your original [branch](https://github.com/OssianEriksson/autonomous-twizy/branches) from Github. The branch will still be available on your local computer.
 
 5. To prepare for starting the cycle over run
 ```sh
