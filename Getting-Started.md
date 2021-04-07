@@ -1,10 +1,19 @@
-This guide is intended to work in chronological order. Skip ahead only if you know what you are doing (which sounds scary, but what is described shouldn't be too hard to grasp).
+Elaborated quick start guide.
 
 # Installation
 
+## Overview of Software and Frameworks
+
+* **[git](https://git-scm.com/)** is used for version control and **[Github](https://github.com/)** as a git remote as well as hosting [Github pages](https://ossianeriksson.github.io/autonomous-twizy/), running [Actions](https://github.com/OssianEriksson/autonomous-twizy/actions), managing [pull requiests](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests) etc.
+* This project uses **[ROS](https://www.ros.org/) [noetic (ROS 1)](http://wiki.ros.org/noetic)**.
+* ROS noetic was built to run on **[Ubuntu 20.04 (Focal Fossa)](https://releases.ubuntu.com/20.04/)**, which is also the OS this project has been developed and tested on.
+* **[Kvasers canlib](https://www.kvaser.com/linux-drivers-and-sdk-2/)** drivers are used for communication on the Twizy's CAN bus.
+* libsbp, or rather the python package **[sbp](https://pypi.org/project/sbp/)** is used for communication with GNSS sensors.
+* **[webots](https://cyberbotics.com/)** is used to simulate a virtual car for testing.
+
 ## Operating System
 
-Developed and tested on Ubuntu 20.04 (Focal Fossa), which can be dual booted alongside other operating systems. Further instructions assume you are running on Ubuntu:
+This project was developed and tested on Ubuntu 20.04 (Focal Fossa), which can be dual booted alongside other operating systems (see online tutorials). Further instructions assume you are running on Ubuntu 20.04:
 
 After you install the OS and before going further you should upgrade firmware:
 ```sh
@@ -12,16 +21,6 @@ sudo apt update
 sudo apt upgrade
 ```
 then reboot. Skipping this step might prevent self-built drivers from loading.
-
-## ROS
-
-Get the Desktop-Full Install of [ROS Noetic](http://wiki.ros.org/noetic/Installation/Ubuntu), and also follow provided instructions on Environment setup and Dependencies for building packages.
-
-### Create the Workspace
-
-```sh
-mkdir -p ~/autonomous-twizy/src
-```
 
 ## Set Up Git and Github
 
@@ -39,70 +38,40 @@ mkdir -p ~/autonomous-twizy/src
    git clone git@github.com:OssianEriksson/autonomous-twizy.git ~/autonomous-twizy/src
    ```
 
-## Webots
+## Run the Installation Script
 
-Install webots with apt using instructions [here](https://www.cyberbotics.com/doc/guide/installation-procedure#installing-the-debian-package-with-the-advanced-packaging-tool-apt), and make sure the `WEBOTS_HOME` environment variable is set correctly:
+Running the following script will install all the software mentioned under [Overview of Software and Frameworks](#overview-of-software-and-frameworks) for you:
 ```sh
-echo export WEBOTS_HOME=/usr/local/webots >> ~/.bashrc
+~/autonomous-twizy/src/install.sh
+```
+If you experience trouble with the installation, make sure you have completed all the above mentioned steps correctly. Otherwise the installation log and the source code of the script that generated it is your friend.
+
+Finish the installation by running
+```sh
 source ~/.bashrc
-```
-
-## canlib
-
-Download Kvaser's Linux Drivers using instructions under "Installing the Driver" [here](https://www.kvaser.com/canlib-webhelp/section_install_linux.html#Installing-the-driver). Note that only the driver (linuxcan) is required, you can skip the SDK (kvlibsdk).
-
-<!--
-## libsbp
-
-Clone the libsbp repo using
-```sh
-cd
-git clone https://github.com/swift-nav/libsbp
-cd libsbp/c
-```
-and follow further installation instructions from [here](https://github.com/swift-nav/libsbp/tree/master/c).
--->
-
-## Python Packages
-
-Some python packages are not available in the rosdep index. To install them manually, start by installing the python package manager pip with
-```sh
-sudo apt install python3-pip
-```
-
-Then install required python packages:
-```sh
-pip3 install canlib sbp
-```
-
-## Rosdep
-
-```sh
-cd ~/autonomous-twizy
-sudo rosdep init
-rosdep update
-rosdep install -i --from-path src --rosdistro $ROS_DISTRO -y
 ```
 
 # Buildning
 
-Build all packages using the commands
+First make sure to change into the catkin workspace:
 ```sh
 cd ~/autonomous-twizy
+```
+The build all packages in the workspace using the command
+```sh
 catkin_make
+```
+Since no build existed prior to running the above commands, you also need to run
+```sh
 source devel/setup.bash
 ```
-
-To remove the need to source `devel/setup.bash` in every new terminal, run
-```sh
-echo source ~/autonomous-twizy/devel/setup.bash >> ~/.bashrc
-```
+once. In the future the `.bashrc` script which runs in every new terminal will take care of sourcing `devel/setup.bash` for you.
 
 # Running Tests
 
-First make sure to [build all packages](#buildning).
+Make sure to first [build all packages](#buildning).
 
-## Run All Tests
+## Run All Tests 
 
 ```sh
 catkin_make run_tests
@@ -132,3 +101,20 @@ The following command will start an example simulation where you can drive the c
 ```sh
 roslaunch twizy_examples webots_keyop.launch
 ```
+
+# API Documentation
+
+## Python/C++
+
+You can view pre-built code API on [Github pages](https://ossianeriksson.github.io/autonomous-twizy/) or build the documentation locally with
+```sh
+~/autonomous-twizy/src/build_docs.sh
+```
+This script installs some dependencies and then builds API documentation for all packages in the workspace with a `rosdoc.yaml` file in its root directory using [rosdoc_lite](http://wiki.ros.org/rosdoc_lite). The API docs will get built to `~/autonomous-twizy/docs`, and you can view the finished build in a web browser, for example firefox:
+```sh
+firefox ~/autonomous-twizy/docs/index.html
+```
+
+## ROS
+
+See READMEs in root directory of the corresponding ROS package, e.g. for [piksi_multi_rtk](https://github.com/OssianEriksson/autonomous-twizy/tree/master/piksi_multi_rtk) see [piksi_multi_rtk/README.md](https://github.com/OssianEriksson/autonomous-twizy/tree/master/piksi_multi_rtk/README.md).
