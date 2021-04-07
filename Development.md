@@ -29,7 +29,8 @@ git config --global user.name "Your Name"
 ## Branches
 
 All development should be done in a branch separate from master. Currently there is only two types of branches:
-- **master**: Stable, tested production code. This branch is persistent
+- **[master](https://github.com/OssianEriksson/autonomous-twizy)**: Stable, tested production code. This branch is persistent
+- **[gh-pages](https://github.com/OssianEriksson/autonomous-twizy/tree/gh-pages)**: Used to host [Github pages](https://ossianeriksson.github.io/autonomous-twizy/), largely managed by [Github actions](https://github.com/OssianEriksson/autonomous-twizy/actions)/accounts
 - **dev-\<some-description-here\>**: Implementation of a single feature, fix of a single bug or similar **isolated** code update
 
 ## Workflow
@@ -55,7 +56,7 @@ If you are using [code](#Visual-Studio-Code) you can do a lot (maybe all) of the
    ```
    and then optionally call `git push` periodically to update the remote branch with your latest changes. To view the code on Github, you need to [select the corresponding branch](https://docs.github.com/en/github/administering-a-repository/viewing-branches-in-your-repository).
 
-4. When you are done with your implementation **and have run tests on it and old code** to make sure everything still works (`catkin_make run_tests`), open a [pull request](https://github.com/OssianEriksson/autonomous-twizy/pulls) from your branch to master. You can immediately merge the pull request for now and then delete your original [branch](https://github.com/OssianEriksson/autonomous-twizy/branches) from Github. The branch will still be available on your local computer.
+4. When you are done with your implementation **and have run tests on it and old code** to make sure everything still works (`catkin_make run_tests`), open a [pull request](https://github.com/OssianEriksson/autonomous-twizy/pulls) from your branch to master. Cloud based tests will automatically run on your pull requests. If the tests pass or you feel very confident the code is safe you can immediately merge the pull request for now and then delete your original [branch](https://github.com/OssianEriksson/autonomous-twizy/branches) from Github. The branch will still be available on your local computer.
 
 5. To prepare for starting the cycle over run
 ```sh
