@@ -7,6 +7,7 @@ Elaborated quick start guide.
 * **[git](https://git-scm.com/)** is used for version control and **[Github](https://github.com/)** as a git remote as well as hosting [Github pages](https://ossianeriksson.github.io/autonomous-twizy/), running [Actions](https://github.com/OssianEriksson/autonomous-twizy/actions), managing [pull requiests](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests) etc.
 * This project uses **[ROS](https://www.ros.org/) [noetic (ROS 1)](http://wiki.ros.org/noetic)**.
 * ROS noetic was built to run on **[Ubuntu 20.04 (Focal Fossa)](https://releases.ubuntu.com/20.04/)**, which is also the OS this project has been developed and tested on.
+* ROS packages such as **[rviz](http://wiki.ros.org/rviz)** (data visualization) and **[rqt_reconfigure](http://wiki.ros.org/rqt_reconfigure)** (GUI for dynamic reconfiguring of ROS parameters) are installed by **[rosdep](http://wiki.ros.org/rosdep)**, the "package manager" of ROS.
 * **[Kvasers canlib](https://www.kvaser.com/linux-drivers-and-sdk-2/)** drivers are used for communication on the Twizy's CAN bus.
 * libsbp, or rather the python package **[sbp](https://pypi.org/project/sbp/)** is used for communication with GNSS sensors.
 * **[webots](https://cyberbotics.com/)** is used to simulate a virtual car for testing.
