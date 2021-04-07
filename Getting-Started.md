@@ -106,7 +106,7 @@ roslaunch twizy_examples webots_keyop.launch
 
 ## Python/C++
 
-You can view pre-built code API on [Github pages](https://ossianeriksson.github.io/autonomous-twizy/) or build the documentation locally with
+You can view pre-built code API on [Github pages](https://ossianeriksson.github.io/autonomous-twizy/). The pre-built documentation gets automatically regenerated every time a commit is pushed to the master branch. Alternatively you can build the documentation locally with
 ```sh
 ~/autonomous-twizy/src/build_docs.sh
 ```
