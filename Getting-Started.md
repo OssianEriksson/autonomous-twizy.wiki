@@ -100,7 +100,7 @@ Make sure to first [build all packages](#buildning).
 
 The following command will start an example simulation where you can drive the car with your keyboard:
 ```sh
-roslaunch twizy_examples webots_keyop.launch
+roslaunch twizy_bringup webots_keyop.launch
 ```
 
 # API Documentation
