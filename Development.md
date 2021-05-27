@@ -9,6 +9,25 @@ sudo snap install code --classic
 
 The first time you format a python file in code, select autopep8 as your formatter.
 
+## Recommended Code Extensions
+
+* [Markdown All in One](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one): Used to generate table of contents in README files
+
+* [Clang-Format](https://marketplace.visualstudio.com/items?itemName=xaver.clang-format): Formatting of C++ files, the following `.clang-format` file has been used:
+  ```
+  BasedOnStyle: LLVM
+
+  IndentWidth: 4
+
+  ConstructorInitializerAllOnOneLineOrOnePerLine: true
+  BreakConstructorInitializers: BeforeColon
+
+  AllowShortLoopsOnASingleLine: true
+  AllowShortBlocksOnASingleLine: true
+  ```
+
+* [XML](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml): Formatting of .launch files
+
 # Code Style and Conventions
 
 Make sure you have some basic knowledge of how ROS structures code and packages. Here is some suggested reading if you are just getting into ROS:
